@@ -46,9 +46,9 @@
             dgvCategories.AccessibleDescription = "dgvCategories";
             dgvCategories.AccessibleName = "dgvCategories";
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(333, 55);
+            dgvCategories.Location = new Point(27, 55);
             dgvCategories.Name = "dgvCategories";
-            dgvCategories.Size = new Size(80, 44);
+            dgvCategories.Size = new Size(386, 134);
             dgvCategories.TabIndex = 0;
             dgvCategories.CellClick += dgvCategories_CellClick;
             // 
@@ -59,7 +59,6 @@
             txtId.Size = new Size(100, 23);
             txtId.TabIndex = 1;
             txtId.Text = "ID";
-            txtId.TextChanged += textBox1_TextChanged;
             // 
             // txtCategoryName
             // 
