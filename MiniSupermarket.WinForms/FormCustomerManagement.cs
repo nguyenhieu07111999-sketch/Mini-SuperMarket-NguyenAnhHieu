@@ -16,6 +16,11 @@ namespace MiniSupermarket.WinForms
             InitializeComponent();
         }
 
+        private void btnBackToCategories_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
         // Tự động tải danh sách khách hàng khi mở Form
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {

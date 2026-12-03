@@ -41,156 +41,228 @@
             btnUpdate = new Button();
             btnDelete = new Button();
             btnSearch = new Button();
+            btnBackToCategories = new Button();
+            var layout = new TableLayoutPanel();
+            var header = new Panel();
+            var title = new Label();
+            var subtitle = new Label();
+            var searchPanel = new Panel();
+            var searchLabel = new Label();
+            var editorPanel = new Panel();
+            var sectionTitle = new Label();
+            var idLabel = new Label();
+            var nameLabel = new Label();
+            var phoneLabel = new Label();
+            var rankLabel = new Label();
+            var addressLabel = new Label();
+            var pointsLabel = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).BeginInit();
             SuspendLayout();
-            // 
-            // dgvCustomers
-            // 
-            dgvCustomers.AccessibleDescription = "dgvCustomers";
-            dgvCustomers.AccessibleName = "dgvCustomers";
-            dgvCustomers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCustomers.Location = new Point(107, 33);
-            dgvCustomers.Name = "dgvCustomers";
-            dgvCustomers.Size = new Size(495, 175);
-            dgvCustomers.TabIndex = 0;
-            dgvCustomers.CellClick += dgvCustomers_CellClick;
-            // 
-            // txtCustomerId
-            // 
-            txtCustomerId.AccessibleName = "";
-            txtCustomerId.Location = new Point(12, 228);
-            txtCustomerId.Name = "txtCustomerId";
-            txtCustomerId.Size = new Size(100, 23);
-            txtCustomerId.TabIndex = 1;
-            txtCustomerId.Text = "ID";
-            // 
-            // txtCustomerName
-            // 
-            txtCustomerName.Location = new Point(136, 228);
-            txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Size = new Size(100, 23);
-            txtCustomerName.TabIndex = 2;
-            txtCustomerName.Text = "Tên KH";
-            // 
-            // txtPhoneNumber
-            // 
-            txtPhoneNumber.Location = new Point(261, 228);
-            txtPhoneNumber.Name = "txtPhoneNumber";
-            txtPhoneNumber.Size = new Size(100, 23);
-            txtPhoneNumber.TabIndex = 3;
-            txtPhoneNumber.Text = "SĐT";
-            // 
-            // txtAddress
-            // 
-            txtAddress.Location = new Point(12, 271);
-            txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(100, 23);
-            txtAddress.TabIndex = 4;
-            txtAddress.Text = "Địa chỉ";
-            // 
-            // txtRewardPoints
-            // 
-            txtRewardPoints.Location = new Point(136, 271);
-            txtRewardPoints.Name = "txtRewardPoints";
-            txtRewardPoints.Size = new Size(100, 23);
-            txtRewardPoints.TabIndex = 5;
-            txtRewardPoints.Text = "Điểm thưởng";
-            // 
-            // txtKeyword
-            // 
-            txtKeyword.Location = new Point(261, 271);
-            txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(100, 23);
-            txtKeyword.TabIndex = 6;
-            txtKeyword.Text = "Tìm kiếm";
-            // 
-            // cboMembershipRank
-            // 
-            cboMembershipRank.AccessibleDescription = "cboMembershipRank";
-            cboMembershipRank.AccessibleName = "cboMembershipRank";
-            cboMembershipRank.FormattingEnabled = true;
-            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Bạch Kim" });
-            cboMembershipRank.Location = new Point(627, 33);
-            cboMembershipRank.Name = "cboMembershipRank";
-            cboMembershipRank.Size = new Size(121, 23);
-            cboMembershipRank.TabIndex = 7;
-            cboMembershipRank.Text = "Tất cả";
-            // 
-            // btnLoad
-            // 
-            btnLoad.Location = new Point(12, 367);
-            btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(75, 23);
-            btnLoad.TabIndex = 8;
-            btnLoad.Text = "Làm mới";
-            btnLoad.UseVisualStyleBackColor = true;
-            btnLoad.Click += btnLoad_Click;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(136, 367);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(75, 23);
-            btnAdd.TabIndex = 9;
-            btnAdd.Text = "Thêm";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.Location = new Point(261, 367);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(75, 23);
-            btnUpdate.TabIndex = 10;
-            btnUpdate.Text = "Sửa";
-            btnUpdate.UseVisualStyleBackColor = true;
-            btnUpdate.Click += btnUpdate_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Location = new Point(389, 367);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(75, 23);
-            btnDelete.TabIndex = 11;
-            btnDelete.Text = "Xóa";
-            btnDelete.UseVisualStyleBackColor = true;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(527, 367);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(75, 23);
-            btnSearch.TabIndex = 12;
+
+            layout.ColumnCount = 1;
+            layout.RowCount = 4;
+            layout.Dock = DockStyle.Fill;
+            layout.Padding = new Padding(24);
+            layout.BackColor = Color.FromArgb(245, 247, 250);
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 270F));
+
+            header.Dock = DockStyle.Fill;
+            title.AutoSize = true;
+            title.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            title.ForeColor = Color.FromArgb(31, 41, 55);
+            title.Location = new Point(0, 0);
+            title.Text = "Quản lý khách hàng";
+            subtitle.AutoSize = true;
+            subtitle.Font = new Font("Segoe UI", 9F);
+            subtitle.ForeColor = Color.FromArgb(107, 114, 128);
+            subtitle.Location = new Point(3, 43);
+            subtitle.Text = "Quản lý hồ sơ, hạng thành viên và điểm thưởng";
+            btnBackToCategories.Dock = DockStyle.Right;
+            btnBackToCategories.BackColor = Color.FromArgb(31, 78, 64);
+            btnBackToCategories.FlatStyle = FlatStyle.Flat;
+            btnBackToCategories.FlatAppearance.BorderSize = 0;
+            btnBackToCategories.ForeColor = Color.White;
+            btnBackToCategories.Size = new Size(220, 40);
+            btnBackToCategories.Text = "Quay lại danh mục";
+            btnBackToCategories.Click += btnBackToCategories_Click;
+            header.Controls.Add(title);
+            header.Controls.Add(subtitle);
+            header.Controls.Add(btnBackToCategories);
+
+            searchPanel.Dock = DockStyle.Fill;
+            searchLabel.AutoSize = true;
+            searchLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            searchLabel.ForeColor = Color.FromArgb(55, 65, 81);
+            searchLabel.Location = new Point(3, 19);
+            searchLabel.Text = "Tìm khách hàng";
+            txtKeyword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtKeyword.Font = new Font("Segoe UI", 10F);
+            txtKeyword.Location = new Point(125, 13);
+            txtKeyword.Size = new Size(505, 30);
+            txtKeyword.PlaceholderText = "Nhập tên hoặc số điện thoại...";
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSearch.BackColor = Color.FromArgb(37, 99, 235);
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(640, 11);
+            btnSearch.Size = new Size(105, 34);
             btnSearch.Text = "Tìm kiếm";
-            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.UseVisualStyleBackColor = false;
             btnSearch.Click += btnSearch_Click;
-            // 
-            // FormCustomerManagement
-            // 
-            AccessibleName = "";
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLoad.BackColor = Color.White;
+            btnLoad.FlatStyle = FlatStyle.Flat;
+            btnLoad.FlatAppearance.BorderColor = Color.FromArgb(209, 213, 219);
+            btnLoad.Location = new Point(755, 11);
+            btnLoad.Size = new Size(105, 34);
+            btnLoad.Text = "Làm mới";
+            btnLoad.Click += btnLoad_Click;
+            searchPanel.Controls.Add(searchLabel);
+            searchPanel.Controls.Add(txtKeyword);
+            searchPanel.Controls.Add(btnSearch);
+            searchPanel.Controls.Add(btnLoad);
+
+            dgvCustomers.AccessibleDescription = "Danh sách khách hàng";
+            dgvCustomers.AccessibleName = "dgvCustomers";
+            dgvCustomers.Dock = DockStyle.Fill;
+            dgvCustomers.BackgroundColor = Color.White;
+            dgvCustomers.BorderStyle = BorderStyle.None;
+            dgvCustomers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvCustomers.ColumnHeadersHeight = 42;
+            dgvCustomers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCustomers.EnableHeadersVisualStyles = false;
+            dgvCustomers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(31, 78, 64);
+            dgvCustomers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvCustomers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvCustomers.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dgvCustomers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dgvCustomers.DefaultCellStyle.SelectionForeColor = Color.FromArgb(31, 41, 55);
+            dgvCustomers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+            dgvCustomers.RowTemplate.Height = 34;
+            dgvCustomers.ReadOnly = true;
+            dgvCustomers.MultiSelect = false;
+            dgvCustomers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCustomers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCustomers.AllowUserToAddRows = false;
+            dgvCustomers.AllowUserToDeleteRows = false;
+            dgvCustomers.CellClick += dgvCustomers_CellClick;
+
+            editorPanel.Dock = DockStyle.Fill;
+            editorPanel.BackColor = Color.White;
+            sectionTitle.AutoSize = true;
+            sectionTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            sectionTitle.ForeColor = Color.FromArgb(31, 41, 55);
+            sectionTitle.Location = new Point(18, 12);
+            sectionTitle.Text = "Thông tin khách hàng";
+            idLabel.AutoSize = true;
+            idLabel.Location = new Point(20, 52);
+            idLabel.Text = "Mã khách hàng";
+            nameLabel.AutoSize = true;
+            nameLabel.Location = new Point(145, 52);
+            nameLabel.Text = "Họ và tên *";
+            phoneLabel.AutoSize = true;
+            phoneLabel.Location = new Point(425, 52);
+            phoneLabel.Text = "Số điện thoại *";
+            rankLabel.AutoSize = true;
+            rankLabel.Location = new Point(650, 52);
+            rankLabel.Text = "Hạng thành viên";
+            txtCustomerId.Location = new Point(20, 76);
+            txtCustomerId.Size = new Size(105, 27);
+            txtCustomerId.ReadOnly = true;
+            txtCustomerId.BackColor = Color.FromArgb(243, 244, 246);
+            txtCustomerId.PlaceholderText = "Tự động";
+            txtCustomerName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            txtCustomerName.Location = new Point(145, 76);
+            txtCustomerName.Size = new Size(255, 27);
+            txtCustomerName.PlaceholderText = "Nhập họ và tên";
+            txtPhoneNumber.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            txtPhoneNumber.Location = new Point(425, 76);
+            txtPhoneNumber.Size = new Size(205, 27);
+            txtPhoneNumber.PlaceholderText = "Nhập số điện thoại";
+            cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Bạch Kim" });
+            cboMembershipRank.Location = new Point(650, 76);
+            cboMembershipRank.Size = new Size(210, 27);
+            cboMembershipRank.SelectedIndex = 0;
+            addressLabel.AutoSize = true;
+            addressLabel.Location = new Point(20, 119);
+            addressLabel.Text = "Địa chỉ";
+            pointsLabel.AutoSize = true;
+            pointsLabel.Location = new Point(650, 119);
+            pointsLabel.Text = "Điểm thưởng";
+            txtAddress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtAddress.Location = new Point(20, 143);
+            txtAddress.Size = new Size(610, 27);
+            txtAddress.PlaceholderText = "Nhập địa chỉ khách hàng";
+            txtRewardPoints.Location = new Point(650, 143);
+            txtRewardPoints.Size = new Size(210, 27);
+            txtRewardPoints.Text = "0";
+            txtRewardPoints.PlaceholderText = "0";
+            btnAdd.BackColor = Color.FromArgb(22, 163, 74);
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Location = new Point(20, 205);
+            btnAdd.Size = new Size(115, 38);
+            btnAdd.Text = "Thêm mới";
+            btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
+            btnUpdate.BackColor = Color.FromArgb(37, 99, 235);
+            btnUpdate.FlatStyle = FlatStyle.Flat;
+            btnUpdate.FlatAppearance.BorderSize = 0;
+            btnUpdate.ForeColor = Color.White;
+            btnUpdate.Location = new Point(147, 205);
+            btnUpdate.Size = new Size(115, 38);
+            btnUpdate.Text = "Cập nhật";
+            btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += btnUpdate_Click;
+            btnDelete.BackColor = Color.FromArgb(220, 38, 38);
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.FlatAppearance.BorderSize = 0;
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(274, 205);
+            btnDelete.Size = new Size(105, 38);
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            editorPanel.Controls.Add(sectionTitle);
+            editorPanel.Controls.Add(idLabel);
+            editorPanel.Controls.Add(nameLabel);
+            editorPanel.Controls.Add(phoneLabel);
+            editorPanel.Controls.Add(rankLabel);
+            editorPanel.Controls.Add(addressLabel);
+            editorPanel.Controls.Add(pointsLabel);
+            editorPanel.Controls.Add(txtCustomerId);
+            editorPanel.Controls.Add(txtCustomerName);
+            editorPanel.Controls.Add(txtPhoneNumber);
+            editorPanel.Controls.Add(cboMembershipRank);
+            editorPanel.Controls.Add(txtAddress);
+            editorPanel.Controls.Add(txtRewardPoints);
+            editorPanel.Controls.Add(btnAdd);
+            editorPanel.Controls.Add(btnUpdate);
+            editorPanel.Controls.Add(btnDelete);
+
+            layout.Controls.Add(header, 0, 0);
+            layout.Controls.Add(searchPanel, 0, 1);
+            layout.Controls.Add(dgvCustomers, 0, 2);
+            layout.Controls.Add(editorPanel, 0, 3);
+            Controls.Add(layout);
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(btnSearch);
-            Controls.Add(btnDelete);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnAdd);
-            Controls.Add(btnLoad);
-            Controls.Add(cboMembershipRank);
-            Controls.Add(txtKeyword);
-            Controls.Add(txtRewardPoints);
-            Controls.Add(txtAddress);
-            Controls.Add(txtPhoneNumber);
-            Controls.Add(txtCustomerName);
-            Controls.Add(txtCustomerId);
-            Controls.Add(dgvCustomers);
+            BackColor = Color.FromArgb(245, 247, 250);
+            ClientSize = new Size(1100, 800);
+            MinimumSize = new Size(980, 700);
+            Font = new Font("Segoe UI", 9F);
             Name = "FormCustomerManagement";
-            Text = "FormCustomerManagement";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý khách hàng - Mini Supermarket";
             Load += FormCustomerManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -208,5 +280,6 @@
         private Button btnUpdate;
         private Button btnDelete;
         private Button btnSearch;
+        private Button btnBackToCategories;
     }
 }
