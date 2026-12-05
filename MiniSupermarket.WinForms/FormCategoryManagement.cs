@@ -121,30 +121,71 @@ namespace MiniSupermarket.WinForms
         // Nút XÓA (DELETE): Gửi request DELETE lên Web API theo ID
         private async void btnDelete_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtId.Text))
+            // 1. Kiểm tra quyền: Chỉ Admin được phép xóa
+            if (SessionManager.CurrentRole != "Admin")
             {
-                MessageBox.Show("Vui lòng chọn nhóm hàng cần xóa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Bạn không có quyền xóa dữ liệu!",
+                    "Cảnh báo phân quyền",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
+
+            // 2. Kiểm tra đã chọn nhóm hàng chưa
+            if (string.IsNullOrEmpty(txtId.Text))
+            {
+                MessageBox.Show(
+                    "Vui lòng chọn nhóm hàng cần xóa!",
+                    "Cảnh báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // 3. Lấy ID nhóm hàng
             int id = int.Parse(txtId.Text);
-            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            // 4. Xác nhận trước khi xóa
+            var confirm = MessageBox.Show(
+                $"Bạn có chắc muốn xóa nhóm hàng ID = {id}?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
             if (confirm == DialogResult.Yes)
             {
-                using var response = await ApiRequest.SendAsync(this, () => _client.DeleteAsync($"categories/{id}"));
+                // 5. Gửi yêu cầu DELETE đến Backend
+                using var response = await ApiRequest.SendAsync(
+                    this,
+                    () => _client.DeleteAsync($"categories/{id}"));
+
                 if (response is null)
                 {
                     return;
                 }
 
+                // 6. Kiểm tra kết quả
                 if (response.IsSuccessStatusCode)
                 {
-                    MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        "Xóa thành công!",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
                     await LoadDataAsync();
                     ClearInputs();
                 }
                 else
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "Xóa thất bại!",
+                        "Lỗi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                 }
             }
         }
