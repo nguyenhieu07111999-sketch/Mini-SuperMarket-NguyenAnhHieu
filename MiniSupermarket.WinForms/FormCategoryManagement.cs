@@ -15,12 +15,28 @@ namespace MiniSupermarket.WinForms
         private void btnViewCustomers_Click(object sender, EventArgs e)
         {
             using var customerForm = new FormCustomerManagement();
-            customerForm.ShowDialog(this);
+            if (customerForm.ShowDialog(this) == DialogResult.Abort)
+            {
+                Close();
+            }
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            SessionManager.End();
+            Close();
         }
 
         // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng
         private async void FormCategoryManagement_Load(object sender, EventArgs e)
         {
+            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                btnDelete.Enabled = false;
+                btnDelete.Text = "Xóa (Chỉ Admin)";
+            }
+
+            Text = $"Quản lý danh mục - Quyền: {SessionManager.CurrentRole}";
             await LoadDataAsync();
         }
 

@@ -99,10 +99,22 @@ namespace MiniSupermarket.WinForms
 
                 MessageBox.Show(this, $"Đăng nhập thành công với quyền {SessionManager.CurrentRole}.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                using var mainForm = new FormCategoryManagement();
                 Hide();
-                mainForm.ShowDialog(this);
-                Close();
+                using (var mainForm = new FormCategoryManagement())
+                {
+                    mainForm.ShowDialog(this);
+                }
+
+                if (string.IsNullOrEmpty(SessionManager.JwtToken))
+                {
+                    txtPass.Clear();
+                    Show();
+                    Activate();
+                }
+                else
+                {
+                    Close();
+                }
             }
             catch (HttpRequestException ex)
             {

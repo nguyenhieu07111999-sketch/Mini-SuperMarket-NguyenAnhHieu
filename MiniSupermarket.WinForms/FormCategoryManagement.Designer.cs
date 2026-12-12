@@ -39,8 +39,10 @@
             btnDelete = new Button();
             btnSearch = new Button();
             btnViewCustomers = new Button();
+            btnLogout = new Button();
             var layout = new TableLayoutPanel();
             var header = new Panel();
+            var navigationPanel = new FlowLayoutPanel();
             var title = new Label();
             var subtitle = new Label();
             var searchPanel = new Panel();
@@ -74,17 +76,32 @@
             subtitle.ForeColor = Color.FromArgb(107, 114, 128);
             subtitle.Location = new Point(3, 43);
             subtitle.Text = "Theo dõi và cập nhật các nhóm hàng trong cửa hàng";
-            btnViewCustomers.Dock = DockStyle.Right;
+            navigationPanel.Dock = DockStyle.Right;
+            navigationPanel.Width = 340;
+            navigationPanel.FlowDirection = FlowDirection.RightToLeft;
+            navigationPanel.WrapContents = false;
+            navigationPanel.BackColor = Color.Transparent;
             btnViewCustomers.BackColor = Color.FromArgb(31, 78, 64);
             btnViewCustomers.FlatStyle = FlatStyle.Flat;
             btnViewCustomers.FlatAppearance.BorderSize = 0;
             btnViewCustomers.ForeColor = Color.White;
-            btnViewCustomers.Size = new Size(220, 40);
+            btnViewCustomers.Size = new Size(205, 40);
+            btnViewCustomers.Margin = new Padding(5, 15, 5, 15);
             btnViewCustomers.Text = "Danh sách khách hàng";
             btnViewCustomers.Click += btnViewCustomers_Click;
+            btnLogout.BackColor = Color.FromArgb(220, 38, 38);
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Size = new Size(110, 40);
+            btnLogout.Margin = new Padding(5, 15, 5, 15);
+            btnLogout.Text = "Đăng xuất";
+            btnLogout.Click += btnLogout_Click;
+            navigationPanel.Controls.Add(btnLogout);
+            navigationPanel.Controls.Add(btnViewCustomers);
             header.Controls.Add(title);
             header.Controls.Add(subtitle);
-            header.Controls.Add(btnViewCustomers);
+            header.Controls.Add(navigationPanel);
 
             searchPanel.Dock = DockStyle.Fill;
             searchLabel.AutoSize = true;
@@ -245,5 +262,6 @@
         private Button btnDelete;
         private Button btnSearch;
         private Button btnViewCustomers;
+        private Button btnLogout;
     }
 }
