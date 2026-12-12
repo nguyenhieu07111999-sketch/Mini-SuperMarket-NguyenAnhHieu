@@ -17,6 +17,13 @@ namespace MiniSupermarket.WinForms
             Close();
         }
 
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            SessionManager.End();
+            DialogResult = DialogResult.Abort;
+            Close();
+        }
+
         // Tự động tải danh sách khách hàng khi mở Form
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
