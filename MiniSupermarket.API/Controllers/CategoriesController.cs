@@ -9,7 +9,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")] // Định tuyến cơ sở: /api/categories
     [ApiController]
-    [Authorize] // Bắt buộc phải có Token hợp lệ mới được truy cập
+    [Authorize(Roles = "Admin,Warehouse")]
     public class CategoriesController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -167,7 +167,7 @@ namespace MiniSupermarket.API.Controllers
         // GET /api/categories/staff-pos
         // Cả Admin và Cashier đều được truy cập
         [HttpGet("staff-pos")]
-        [Authorize(Roles = "Admin,Cashier")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public IActionResult GetStaffPos()
         {
             return Ok(new

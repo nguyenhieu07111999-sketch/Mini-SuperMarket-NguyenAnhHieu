@@ -6,10 +6,44 @@ namespace MiniSupermarket.WinForms
     public partial class FormCustomerManagement : Form
     {
         private static readonly HttpClient _client = ApiClientService.Client;
+        private readonly Label loadStatus = new() { Text = "Đang tải khách hàng..." };
+        private int customerRequestVersion;
 
         public FormCustomerManagement()
         {
             InitializeComponent();
+            dgvCustomers.DataBindingComplete += (_, _) =>
+            {
+                if (dgvCustomers.Columns.Contains("CustomerId")) dgvCustomers.Columns["CustomerId"].HeaderText = "Mã khách hàng";
+                if (dgvCustomers.Columns.Contains("CustomerName")) dgvCustomers.Columns["CustomerName"].HeaderText = "Họ và tên";
+                if (dgvCustomers.Columns.Contains("PhoneNumber")) dgvCustomers.Columns["PhoneNumber"].HeaderText = "Số điện thoại";
+                if (dgvCustomers.Columns.Contains("Address")) dgvCustomers.Columns["Address"].HeaderText = "Địa chỉ";
+                if (dgvCustomers.Columns.Contains("RewardPoints")) dgvCustomers.Columns["RewardPoints"].HeaderText = "Điểm thưởng";
+                if (dgvCustomers.Columns.Contains("MembershipRank")) dgvCustomers.Columns["MembershipRank"].HeaderText = "Hạng thành viên";
+            };
+        }
+
+        internal void PrepareForShell()
+        {
+            btnBackToCategories.Visible = false;
+            btnLogout.Visible = false;
+            var original = Controls[0];
+            var layout = ShellLayout.CreatePage("Quản lý khách hàng", txtKeyword, btnSearch, btnLoad, dgvCustomers, loadStatus, 235);
+            var editor = ShellLayout.CreateEditor(4);
+            ShellLayout.AddField(editor, 0, 0, "Mã khách hàng", txtCustomerId);
+            ShellLayout.AddField(editor, 1, 0, "Họ và tên *", txtCustomerName);
+            ShellLayout.AddField(editor, 2, 0, "Số điện thoại *", txtPhoneNumber);
+            ShellLayout.AddField(editor, 3, 0, "Hạng thành viên", cboMembershipRank);
+            var addressField = ShellLayout.AddField(editor, 0, 1, "Địa chỉ", txtAddress);
+            editor.SetColumnSpan(addressField, 3);
+            ShellLayout.AddField(editor, 3, 1, "Điểm thưởng", txtRewardPoints);
+            var actions = ShellLayout.CreateActions(btnAdd, btnUpdate, btnDelete);
+            editor.Controls.Add(actions, 0, 2);
+            editor.SetColumnSpan(actions, 4);
+            layout.Controls.Add(editor, 0, 4);
+            Controls.Clear();
+            Controls.Add(layout);
+            original.Dispose();
         }
 
         private void btnBackToCategories_Click(object sender, EventArgs e)
@@ -40,20 +74,26 @@ namespace MiniSupermarket.WinForms
         // Hàm dùng chung: Gọi API GET lấy danh sách khách hàng đổ lên DataGridView
         private async Task LoadCustomersAsync()
         {
+            var requestVersion = ++customerRequestVersion;
             try
             {
-                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                loadStatus.Text = "Đang tải khách hàng...";
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>("customers", timeout.Token) ?? new List<CustomerDto>();
+                if (IsDisposed || requestVersion != customerRequestVersion) return;
                 dgvCustomers.DataSource = customers;
+                loadStatus.Text = customers.Count == 0 ? "Chưa có khách hàng." : $"Có {customers.Count} khách hàng.";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi kết nối Server: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!IsDisposed && requestVersion == customerRequestVersion) loadStatus.Text = CustomerLoadError(ex);
             }
         }
 
         // Nút Tải lại danh sách
         private async void btnLoad_Click(object sender, EventArgs e)
         {
+            txtKeyword.Clear();
             await LoadCustomersAsync();
         }
 
@@ -186,15 +226,33 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
+            var requestVersion = ++customerRequestVersion;
             try
             {
-                var result = await _client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={Uri.EscapeDataString(keyword)}");
+                loadStatus.Text = "Đang tìm khách hàng...";
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+                var result = await _client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={Uri.EscapeDataString(keyword)}", timeout.Token) ?? new List<CustomerDto>();
+                if (IsDisposed || requestVersion != customerRequestVersion) return;
                 dgvCustomers.DataSource = result;
+                loadStatus.Text = result.Count == 0 ? "Không tìm thấy khách hàng." : $"Tìm thấy {result.Count} khách hàng.";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tìm kiếm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!IsDisposed && requestVersion == customerRequestVersion) loadStatus.Text = CustomerLoadError(ex);
             }
+        }
+
+        private static string CustomerLoadError(Exception error)
+        {
+            if (error is HttpRequestException { StatusCode: System.Net.HttpStatusCode.Unauthorized })
+                return "Phiên đăng nhập đã hết hạn. Vui lòng đăng xuất và đăng nhập lại.";
+            if (error is HttpRequestException { StatusCode: System.Net.HttpStatusCode.Forbidden })
+                return "Tài khoản không có quyền xem khách hàng.";
+            if (error is OperationCanceledException)
+                return "API phản hồi quá lâu. Kiểm tra SQL Server rồi nhấn Làm mới.";
+            if (error is HttpRequestException { StatusCode: not null } requestError)
+                return $"API trả lỗi {(int)requestError.StatusCode.Value}. Danh sách có thể cũ; nhấn Làm mới.";
+            return "Không tải được khách hàng. Kiểm tra kết nối API rồi nhấn Làm mới.";
         }
 
         // Hàm phụ trợ: Xóa trắng các ô nhập liệu

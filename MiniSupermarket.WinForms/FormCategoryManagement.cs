@@ -6,10 +6,37 @@ namespace MiniSupermarket.WinForms
     public partial class FormCategoryManagement : Form
     {
         private static readonly HttpClient _client = ApiClientService.Client;
+        private readonly Label loadStatus = new() { Text = "Đang tải danh mục..." };
 
         public FormCategoryManagement()
         {
             InitializeComponent();
+            dgvCategories.DataBindingComplete += (_, _) =>
+            {
+                if (dgvCategories.Columns.Contains("CategoryId")) dgvCategories.Columns["CategoryId"].HeaderText = "Mã danh mục";
+                if (dgvCategories.Columns.Contains("CategoryName")) dgvCategories.Columns["CategoryName"].HeaderText = "Tên danh mục";
+                if (dgvCategories.Columns.Contains("Description")) dgvCategories.Columns["Description"].HeaderText = "Mô tả";
+            };
+        }
+
+        internal void PrepareForShell()
+        {
+            btnViewCustomers.Visible = false;
+            btnLogout.Visible = false;
+            var original = Controls[0];
+            txtKeyword.PlaceholderText = "Nhập tên danh mục...";
+            var layout = ShellLayout.CreatePage("Quản lý danh mục", txtKeyword, btnSearch, btnLoad, dgvCategories, loadStatus, 175);
+            var editor = ShellLayout.CreateEditor(3);
+            ShellLayout.AddField(editor, 0, 0, "Mã danh mục", txtId);
+            ShellLayout.AddField(editor, 1, 0, "Tên danh mục *", txtCategoryName);
+            ShellLayout.AddField(editor, 2, 0, "Mô tả", txtDescription);
+            var actions = ShellLayout.CreateActions(btnAdd, btnUpdate, btnDelete);
+            editor.Controls.Add(actions, 0, 1);
+            editor.SetColumnSpan(actions, 3);
+            layout.Controls.Add(editor, 0, 4);
+            Controls.Clear();
+            Controls.Add(layout);
+            original.Dispose();
         }
 
         private void btnViewCustomers_Click(object sender, EventArgs e)
@@ -45,19 +72,23 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                // Gửi request GET tới endpoint "categories", tự động giải tuần tự hóa chuỗi JSON thành List<CategoryDto>
-                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories");
-                dgvCategories.DataSource = categories; // Gán nguồn dữ liệu cho bảng hiển thị
+                loadStatus.Text = "Đang tải danh mục...";
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories", timeout.Token) ?? new List<CategoryDto>();
+                if (IsDisposed) return;
+                dgvCategories.DataSource = categories;
+                loadStatus.Text = categories.Count == 0 ? "Chưa có danh mục." : $"Có {categories.Count} danh mục.";
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Lỗi kết nối Server: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!IsDisposed) loadStatus.Text = "Không tải được danh mục. Kiểm tra API và SQL Server, sau đó nhấn Làm mới.";
             }
         }
 
         // Nút Tải lại dữ liệu (Refresh)
         private async void btnLoad_Click(object sender, EventArgs e)
         {
+            txtKeyword.Clear();
             await LoadDataAsync();
         }
 
@@ -218,12 +249,16 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // Gọi API dạng: GET /api/categories/search?keyword=abc
-                var result = await _client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={Uri.EscapeDataString(keyword)}");
+                loadStatus.Text = "Đang tìm danh mục...";
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                var result = await _client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={Uri.EscapeDataString(keyword)}", timeout.Token) ?? new List<CategoryDto>();
+                if (IsDisposed) return;
                 dgvCategories.DataSource = result;
+                loadStatus.Text = result.Count == 0 ? "Không tìm thấy danh mục." : $"Tìm thấy {result.Count} danh mục.";
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Không thể tìm kiếm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!IsDisposed) loadStatus.Text = "Không tìm được danh mục. Kiểm tra kết nối và thử lại.";
             }
         }
 
