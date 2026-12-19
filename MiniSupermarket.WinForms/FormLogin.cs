@@ -100,7 +100,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show(this, $"Đăng nhập thành công với quyền {SessionManager.CurrentRole}.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Hide();
-                using (var mainForm = new FormCategoryManagement())
+                using (var mainForm = new FormMainShell())
                 {
                     mainForm.ShowDialog(this);
                 }

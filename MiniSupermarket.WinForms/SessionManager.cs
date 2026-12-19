@@ -8,11 +8,13 @@ namespace MiniSupermarket.WinForms
     {
         public static string JwtToken { get; private set; } = string.Empty;
         public static string CurrentRole { get; private set; } = string.Empty;
+        public static string CurrentUsername { get; private set; } = string.Empty;
 
-        internal static void Start(string token, string role)
+        internal static void Start(string token, string role, string username)
         {
             JwtToken = token;
             CurrentRole = role;
+            CurrentUsername = username;
             ApiClientService.Client.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
         }
@@ -21,6 +23,7 @@ namespace MiniSupermarket.WinForms
         {
             JwtToken = string.Empty;
             CurrentRole = string.Empty;
+            CurrentUsername = string.Empty;
             ApiClientService.Client.DefaultRequestHeaders.Authorization = null;
         }
     }
@@ -58,7 +61,7 @@ namespace MiniSupermarket.WinForms
                 throw new InvalidOperationException("API đăng nhập không trả về token hoặc vai trò hợp lệ.");
             }
 
-            SessionManager.Start(token, role);
+            SessionManager.Start(token, role, username);
             return true;
         }
     }

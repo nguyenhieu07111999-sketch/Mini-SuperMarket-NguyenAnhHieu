@@ -3,6 +3,10 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Models;
 
 namespace MiniSupermarket.API.Controllers
 {
@@ -11,28 +15,41 @@ namespace MiniSupermarket.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IConfiguration _configuration;
+        private readonly SupermarketDbContext _db;
 
-        public AuthController(IConfiguration configuration)
+        public AuthController(IConfiguration configuration, SupermarketDbContext db)
         {
             _configuration = configuration;
+            _db = db;
         }
 
         // Endpoint Đăng nhập: POST /api/auth/login
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequestDto request)
+        public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
         {
             // Kiểm tra tài khoản mẫu (Trong thực tế sẽ truy vấn qua EF Core / SQL Server)
-            if (request.Username == "admin" && request.Password == "123456")
+            if (request.Password == "123456" && new[] { "admin", "admin01", "admin02", "admin_backup", "supervisor" }.Contains(request.Username))
             {
                 var token = GenerateJwtToken(request.Username, "Admin");
                 return Ok(new { success = true, token = token, role = "Admin" });
             }
-            else if (request.Username == "cashier" && request.Password == "123456")
+            else if (request.Password == "123456" && new[] { "cashier", "cashier01", "cashier02", "cashier03", "cashier04", "cashier05", "cashier06" }.Contains(request.Username))
             {
                 var token = GenerateJwtToken(request.Username, "Cashier");
                 return Ok(new { success = true, token = token, role = "Cashier" });
             }
 
+            else if (request.Password == "123456" && new[] { "ware01", "ware02", "ware03", "ware04", "ware05" }.Contains(request.Username))
+            {
+                var token = GenerateJwtToken(request.Username, "Warehouse");
+                return Ok(new { success = true, token = token, role = "Warehouse" });
+            }
+
+            var user = await _db.Users.AsNoTracking().SingleOrDefaultAsync(u => u.Username == request.Username);
+            if (user is not null && new PasswordHasher<User>().VerifyHashedPassword(user, user.PasswordHash, request.Password) != PasswordVerificationResult.Failed)
+            {
+                return Ok(new { success = true, token = GenerateJwtToken(user.Username, user.Role), role = user.Role });
+            }
             // Trả về mã 401 nếu sai thông tin đăng nhập
             return Unauthorized(new { success = false, message = "Sai tài khoản hoặc mật khẩu!" });
         }
