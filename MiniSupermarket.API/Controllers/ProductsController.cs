@@ -39,18 +39,19 @@ public class ProductsController(SupermarketDbContext db) : ControllerBase
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Admin,Warehouse")]
-    public async Task<IActionResult> Update(int id, Product input)
+    public async Task<IActionResult> Update(int id, ProductUpdateRequest input)
     {
         var product = await db.Products.FindAsync(id);
         if (product is null) return NotFound();
         var error = await ValidateProduct(input, id);
         if (error is not null) return error;
-        product.Barcode = input.Barcode.Trim();
-        product.ProductName = input.ProductName.Trim();
-        product.Price = input.Price;
-        product.StockQuantity = input.StockQuantity;
-        product.CategoryId = input.CategoryId;
-        await db.SaveChangesAsync();
+        if (input.ExpectedStockQuantity is null || input.ExpectedStockQuantity < 0)
+            return BadRequest(new { message = "Cần tồn kho lúc tải sản phẩm. Hãy tải lại danh sách." });
+        var updated = await db.Products.Where(p => p.ProductId == id && p.StockQuantity == input.ExpectedStockQuantity)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.Barcode, input.Barcode.Trim())
+                .SetProperty(p => p.ProductName, input.ProductName.Trim()).SetProperty(p => p.Price, input.Price)
+                .SetProperty(p => p.StockQuantity, input.StockQuantity).SetProperty(p => p.CategoryId, input.CategoryId));
+        if (updated == 0) return Conflict(new { message = "Tồn kho đã thay đổi. Hãy tải lại sản phẩm trước khi cập nhật." });
         return NoContent();
     }
 
@@ -77,4 +78,9 @@ public class ProductsController(SupermarketDbContext db) : ControllerBase
         if (await db.Products.AnyAsync(p => p.Barcode == product.Barcode && p.ProductId != id)) return Conflict(new { message = "Mã vạch đã tồn tại." });
         return null;
     }
+}
+
+public sealed class ProductUpdateRequest : Product
+{
+    public int? ExpectedStockQuantity { get; set; }
 }

@@ -182,8 +182,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "1 Đường An Lạc, Phường 1, TP. Hồ Chí Minh",
-                            CustomerName = "Nguyễn Văn A",
+                            Address = "Số 12, Đường Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh",
+                            CustomerName = "Nguyễn Minh An",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
                             RewardPoints = 150
@@ -191,8 +191,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
-                            Address = "2 Đường An Lạc, Phường 2, TP. Hồ Chí Minh",
-                            CustomerName = "Trần Thị B",
+                            Address = "Số 28, Đường Hai Bà Trưng, Phường Tân Định, Thành phố Hồ Chí Minh",
+                            CustomerName = "Trần Ngọc Bình",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
                             RewardPoints = 50
@@ -200,8 +200,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
-                            Address = "3 Đường An Lạc, Phường 3, TP. Hồ Chí Minh",
-                            CustomerName = "Lê Văn C",
+                            Address = "Số 45, Đường Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh",
+                            CustomerName = "Lê Hoàng Châu",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
                             RewardPoints = 10
@@ -209,8 +209,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 5,
-                            Address = "Phường PL , TP.HCM",
-                            CustomerName = "Phạm Minh An",
+                            Address = "Số 16, Đường Phan Đình Phùng, Phường Cầu Kiệu, Thành phố Hồ Chí Minh",
+                            CustomerName = "Phạm Gia Hân",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000001",
                             RewardPoints = 20
@@ -218,7 +218,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 6,
-                            Address = "5 Đường An Lạc, Phường 5, TP. Hồ Chí Minh",
+                            Address = "Số 73, Đường Phan Xích Long, Phường Phú Nhuận, Thành phố Hồ Chí Minh",
                             CustomerName = "Nguyễn Thanh Bình",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000002",
@@ -227,8 +227,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 7,
-                            Address = "6 Đường An Lạc, Phường 6, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 06",
+                            Address = "Số 22, Đường Cộng Hòa, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh",
+                            CustomerName = "Võ Thanh Hà",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000003",
                             RewardPoints = 0
@@ -236,8 +236,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 8,
-                            Address = "7 Đường An Lạc, Phường 7, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 07",
+                            Address = "Số 36, Đường Trường Chinh, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh",
+                            CustomerName = "Đặng Khánh Linh",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000004",
                             RewardPoints = 10
@@ -245,8 +245,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 9,
-                            Address = "8 Đường An Lạc, Phường 8, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 08",
+                            Address = "Số 81, Đường Âu Cơ, Phường Tân Hòa, Thành phố Hồ Chí Minh",
+                            CustomerName = "Bùi Anh Khoa",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000005",
                             RewardPoints = 20
@@ -254,8 +254,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 10,
-                            Address = "9 Đường An Lạc, Phường 9, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 09",
+                            Address = "Số 19, Đường Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh",
+                            CustomerName = "Đỗ Ngọc Mai",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000006",
                             RewardPoints = 30
@@ -263,8 +263,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 11,
-                            Address = "10 Đường An Lạc, Phường 10, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 10",
+                            Address = "Số 54, Đường Tây Thạnh, Phường Tây Thạnh, Thành phố Hồ Chí Minh",
+                            CustomerName = "Lý Phương Nam",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000007",
                             RewardPoints = 40
@@ -272,8 +272,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 12,
-                            Address = "11 Đường An Lạc, Phường 11, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 11",
+                            Address = "Số 37, Đường Tân Sơn Nhì, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh",
+                            CustomerName = "Phan Thu Ngân",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000008",
                             RewardPoints = 50
@@ -281,8 +281,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 13,
-                            Address = "12 Đường An Lạc, Phường 12, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 12",
+                            Address = "Số 68, Đường Thoại Ngọc Hầu, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh",
+                            CustomerName = "Vũ Quang Phúc",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000009",
                             RewardPoints = 60
@@ -290,8 +290,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 14,
-                            Address = "13 Đường An Lạc, Phường 13, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 13",
+                            Address = "Số 92, Đường Lũy Bán Bích, Phường Tân Phú, Thành phố Hồ Chí Minh",
+                            CustomerName = "Dương Bảo Trâm",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000010",
                             RewardPoints = 70
@@ -299,8 +299,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 15,
-                            Address = "14 Đường An Lạc, Phường 14, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 14",
+                            Address = "Số 24, Đường Hiệp Bình, Phường Hiệp Bình, Thành phố Hồ Chí Minh",
+                            CustomerName = "Trương Minh Tú",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000011",
                             RewardPoints = 80
@@ -308,8 +308,8 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 16,
-                            Address = "15 Đường An Lạc, Phường 15, TP. Hồ Chí Minh",
-                            CustomerName = "Khách mẫu 15",
+                            Address = "Số 58, Đường Võ Văn Ngân, Phường Thủ Đức, Thành phố Hồ Chí Minh",
+                            CustomerName = "Hồ Thảo Vy",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0000000012",
                             RewardPoints = 100
@@ -324,7 +324,24 @@ namespace MiniSupermarket.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderId"));
 
+                    b.Property<DateTimeOffset?>("CancelledAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal?>("CashReceived")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("ChangeAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("CheckoutRequestId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RewardPointsAwarded")
                         .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("SoldAt")
@@ -334,6 +351,10 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("OrderId");
+
+                    b.HasIndex("CheckoutRequestId")
+                        .IsUnique()
+                        .HasFilter("[CheckoutRequestId] IS NOT NULL");
 
                     b.HasIndex("CustomerId");
 

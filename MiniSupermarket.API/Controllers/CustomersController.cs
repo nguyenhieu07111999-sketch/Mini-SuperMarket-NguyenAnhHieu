@@ -3,6 +3,7 @@ using MiniSupermarket.API.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniSupermarket.API.Models;
+using Microsoft.Data.SqlClient;
 
 namespace MiniSupermarket.API.Controllers
 {
@@ -70,6 +71,8 @@ namespace MiniSupermarket.API.Controllers
 
             newCustomer.CustomerName = newCustomer.CustomerName.Trim();
             newCustomer.PhoneNumber = phone;
+            newCustomer.RewardPoints = 0;
+            newCustomer.MembershipRank = "Chuẩn";
             _context.Customers.Add(newCustomer);
 
             await _context.SaveChangesAsync();
@@ -100,9 +103,6 @@ namespace MiniSupermarket.API.Controllers
             customer.CustomerName = updateCustomer.CustomerName.Trim();
             customer.PhoneNumber = phone;
             customer.Address = updateCustomer.Address;
-            customer.RewardPoints = updateCustomer.RewardPoints;
-            customer.MembershipRank = updateCustomer.MembershipRank;
-
             await _context.SaveChangesAsync();
             return NoContent();
         }
@@ -118,8 +118,14 @@ namespace MiniSupermarket.API.Controllers
                 return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
             }
 
+            if (await _context.Orders.AnyAsync(o => o.CustomerId == id))
+                return Conflict(new { message = "Khách hàng đã có hóa đơn, không thể xóa để giữ lịch sử bán hàng." });
             _context.Customers.Remove(customer);
-            await _context.SaveChangesAsync();
+            try { await _context.SaveChangesAsync(); }
+            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
+            {
+                return Conflict(new { message = "Khách hàng đã có hóa đơn, không thể xóa để giữ lịch sử bán hàng." });
+            }
             return NoContent();
         }
     }

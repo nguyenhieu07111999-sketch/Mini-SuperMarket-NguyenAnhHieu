@@ -42,21 +42,21 @@ public static class DemoDataSeeder
             new Product { ProductId = 15, Barcode = "AL0015", ProductName = "Hạt điều rang 200g", Price = 65000.0m, StockQuantity = 12, CategoryId = 11 });
 
         modelBuilder.Entity<Customer>().HasData(
-            new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "1 Đường An Lạc, Phường 1, TP. Hồ Chí Minh", RewardPoints = 150, MembershipRank = "Vàng" },
-            new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "2 Đường An Lạc, Phường 2, TP. Hồ Chí Minh", RewardPoints = 50, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "3 Đường An Lạc, Phường 3, TP. Hồ Chí Minh", RewardPoints = 10, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 5, CustomerName = "Phạm Minh An", PhoneNumber = "0000000001", Address = "Phường PL , TP.HCM", RewardPoints = 20, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 6, CustomerName = "Nguyễn Thanh Bình", PhoneNumber = "0000000002", Address = "5 Đường An Lạc, Phường 5, TP. Hồ Chí Minh", RewardPoints = 80, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 7, CustomerName = "Khách mẫu 06", PhoneNumber = "0000000003", Address = "6 Đường An Lạc, Phường 6, TP. Hồ Chí Minh", RewardPoints = 0, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 8, CustomerName = "Khách mẫu 07", PhoneNumber = "0000000004", Address = "7 Đường An Lạc, Phường 7, TP. Hồ Chí Minh", RewardPoints = 10, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 9, CustomerName = "Khách mẫu 08", PhoneNumber = "0000000005", Address = "8 Đường An Lạc, Phường 8, TP. Hồ Chí Minh", RewardPoints = 20, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 10, CustomerName = "Khách mẫu 09", PhoneNumber = "0000000006", Address = "9 Đường An Lạc, Phường 9, TP. Hồ Chí Minh", RewardPoints = 30, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 11, CustomerName = "Khách mẫu 10", PhoneNumber = "0000000007", Address = "10 Đường An Lạc, Phường 10, TP. Hồ Chí Minh", RewardPoints = 40, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 12, CustomerName = "Khách mẫu 11", PhoneNumber = "0000000008", Address = "11 Đường An Lạc, Phường 11, TP. Hồ Chí Minh", RewardPoints = 50, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 13, CustomerName = "Khách mẫu 12", PhoneNumber = "0000000009", Address = "12 Đường An Lạc, Phường 12, TP. Hồ Chí Minh", RewardPoints = 60, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 14, CustomerName = "Khách mẫu 13", PhoneNumber = "0000000010", Address = "13 Đường An Lạc, Phường 13, TP. Hồ Chí Minh", RewardPoints = 70, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 15, CustomerName = "Khách mẫu 14", PhoneNumber = "0000000011", Address = "14 Đường An Lạc, Phường 14, TP. Hồ Chí Minh", RewardPoints = 80, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 16, CustomerName = "Khách mẫu 15", PhoneNumber = "0000000012", Address = "15 Đường An Lạc, Phường 15, TP. Hồ Chí Minh", RewardPoints = 100, MembershipRank = "Vàng" });
+            new Customer { CustomerId = 1, CustomerName = "Nguyễn Minh An", PhoneNumber = "0901122334", Address = "Số 12, Đường Nguyễn Du, Phường Bến Thành, Thành phố Hồ Chí Minh", RewardPoints = 150, MembershipRank = "Vàng" },
+            new Customer { CustomerId = 2, CustomerName = "Trần Ngọc Bình", PhoneNumber = "0918877665", Address = "Số 28, Đường Hai Bà Trưng, Phường Tân Định, Thành phố Hồ Chí Minh", RewardPoints = 50, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 3, CustomerName = "Lê Hoàng Châu", PhoneNumber = "0983344556", Address = "Số 45, Đường Nguyễn Thái Học, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh", RewardPoints = 10, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 5, CustomerName = "Phạm Gia Hân", PhoneNumber = "0000000001", Address = "Số 16, Đường Phan Đình Phùng, Phường Cầu Kiệu, Thành phố Hồ Chí Minh", RewardPoints = 20, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 6, CustomerName = "Nguyễn Thanh Bình", PhoneNumber = "0000000002", Address = "Số 73, Đường Phan Xích Long, Phường Phú Nhuận, Thành phố Hồ Chí Minh", RewardPoints = 80, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 7, CustomerName = "Võ Thanh Hà", PhoneNumber = "0000000003", Address = "Số 22, Đường Cộng Hòa, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh", RewardPoints = 0, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 8, CustomerName = "Đặng Khánh Linh", PhoneNumber = "0000000004", Address = "Số 36, Đường Trường Chinh, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh", RewardPoints = 10, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 9, CustomerName = "Bùi Anh Khoa", PhoneNumber = "0000000005", Address = "Số 81, Đường Âu Cơ, Phường Tân Hòa, Thành phố Hồ Chí Minh", RewardPoints = 20, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 10, CustomerName = "Đỗ Ngọc Mai", PhoneNumber = "0000000006", Address = "Số 19, Đường Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh", RewardPoints = 30, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 11, CustomerName = "Lý Phương Nam", PhoneNumber = "0000000007", Address = "Số 54, Đường Tây Thạnh, Phường Tây Thạnh, Thành phố Hồ Chí Minh", RewardPoints = 40, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 12, CustomerName = "Phan Thu Ngân", PhoneNumber = "0000000008", Address = "Số 37, Đường Tân Sơn Nhì, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh", RewardPoints = 50, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 13, CustomerName = "Vũ Quang Phúc", PhoneNumber = "0000000009", Address = "Số 68, Đường Thoại Ngọc Hầu, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh", RewardPoints = 60, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 14, CustomerName = "Dương Bảo Trâm", PhoneNumber = "0000000010", Address = "Số 92, Đường Lũy Bán Bích, Phường Tân Phú, Thành phố Hồ Chí Minh", RewardPoints = 70, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 15, CustomerName = "Trương Minh Tú", PhoneNumber = "0000000011", Address = "Số 24, Đường Hiệp Bình, Phường Hiệp Bình, Thành phố Hồ Chí Minh", RewardPoints = 80, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 16, CustomerName = "Hồ Thảo Vy", PhoneNumber = "0000000012", Address = "Số 58, Đường Võ Văn Ngân, Phường Thủ Đức, Thành phố Hồ Chí Minh", RewardPoints = 100, MembershipRank = "Vàng" });
 
         modelBuilder.Entity<User>().HasData(
             new User { UserId = 1, Username = "demo01", FullName = "Nhân viên mẫu 01", PasswordHash = "AQAAAAIAAYagAAAAEL/ztDv0D2FaPsICHrJexBtYujO4BtNAzacb/9PdtrdJ+tGU0jqt0LuKxr7BMiQutw==", Role = "Admin" },

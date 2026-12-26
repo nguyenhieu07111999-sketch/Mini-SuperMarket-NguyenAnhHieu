@@ -16,6 +16,9 @@ public class SupermarketDbContext(DbContextOptions<SupermarketDbContext> options
     {
         modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
         modelBuilder.Entity<Order>().HasOne(o => o.User).WithMany().HasForeignKey(o => o.UserId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Order>().HasIndex(o => o.CheckoutRequestId).IsUnique();
+        modelBuilder.Entity<Order>().Property(o => o.CashReceived).HasPrecision(18, 2);
+        modelBuilder.Entity<Order>().Property(o => o.ChangeAmount).HasPrecision(18, 2);
         modelBuilder.Entity<Order>().HasOne(o => o.Customer).WithMany().HasForeignKey(o => o.CustomerId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<OrderDetail>().HasKey(d => new { d.OrderId, d.ProductId });
         modelBuilder.Entity<OrderDetail>().HasOne(d => d.Order).WithMany(o => o.Details).HasForeignKey(d => d.OrderId);

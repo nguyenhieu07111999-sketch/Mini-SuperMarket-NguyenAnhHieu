@@ -12,6 +12,8 @@ namespace MiniSupermarket.WinForms
         public FormCustomerManagement()
         {
             InitializeComponent();
+            txtRewardPoints.ReadOnly = true;
+            cboMembershipRank.Enabled = false;
             dgvCustomers.DataBindingComplete += (_, _) =>
             {
                 if (dgvCustomers.Columns.Contains("CustomerId")) dgvCustomers.Columns["CustomerId"].HeaderText = "Mã khách hàng";
@@ -211,7 +213,13 @@ namespace MiniSupermarket.WinForms
                 }
                 else
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    ApiError? detail = null;
+                    if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+                    {
+                        try { detail = await response.Content.ReadFromJsonAsync<ApiError>(); }
+                        catch (System.Text.Json.JsonException) { }
+                    }
+                    MessageBox.Show(detail?.Message ?? "Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }
@@ -277,4 +285,6 @@ namespace MiniSupermarket.WinForms
         public int RewardPoints { get; set; }
         public string MembershipRank { get; set; } = "Chuẩn";
     }
+
+    internal sealed class ApiError { public string? Message { get; set; } }
 }

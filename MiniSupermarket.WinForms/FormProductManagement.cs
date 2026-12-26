@@ -5,11 +5,12 @@ namespace MiniSupermarket.WinForms;
 public sealed class FormProductManagement : Form
 {
     private readonly DataGridView grid = new() { Dock = DockStyle.Fill, ReadOnly = true, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false };
-    private readonly TextBox barcode = new(), name = new();
-    private readonly NumericUpDown price = new() { Maximum = 1000000000, DecimalPlaces = 2 }, stock = new() { Maximum = 1000000 };
+    private readonly TextBox barcode = new(), name = new(), price = new() { PlaceholderText = "VD: 12.000" };
+    private readonly NumericUpDown stock = new() { Maximum = 1000000 };
     private readonly ComboBox category = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly Label status = new() { AutoSize = true, MaximumSize = new Size(240, 0), Text = "Đang tải sản phẩm..." };
     private int selectedId;
+    private int selectedStock;
 
     public FormProductManagement()
     {
@@ -19,11 +20,12 @@ public sealed class FormProductManagement : Form
         grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.ProductId), HeaderText = "Mã SP", FillWeight = 55 });
         grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.Barcode), HeaderText = "Mã vạch" });
         grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.ProductName), HeaderText = "Sản phẩm", FillWeight = 135 });
-        grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.Price), HeaderText = "Giá bán", DefaultCellStyle = new DataGridViewCellStyle { Format = "N0" } });
+        grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.Price), HeaderText = "Giá bán", DefaultCellStyle = ShellLayout.MoneyCellStyle() });
         grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(ProductDto.StockQuantity), HeaderText = "Tồn", FillWeight = 55 });
         AddField(fields, "Mã vạch", barcode);
         AddField(fields, "Tên sản phẩm", name);
-        AddField(fields, "Giá bán", price);
+        AddField(fields, "Giá bán (₫)", price);
+        price.Leave += (_, _) => { if (ShellLayout.TryParseMoney(price.Text, out var value)) price.Text = ShellLayout.FormatMoneyInput(value); };
         AddField(fields, "Tồn kho", stock);
         AddField(fields, "Danh mục", category);
         AddButton(fields, "Tải lại", async () => await LoadData());
@@ -35,9 +37,10 @@ public sealed class FormProductManagement : Form
         {
             if (grid.CurrentRow?.DataBoundItem is not ProductDto item) return;
             selectedId = item.ProductId;
+            selectedStock = item.StockQuantity;
             barcode.Text = item.Barcode;
             name.Text = item.ProductName;
-            price.Value = Math.Clamp(item.Price, price.Minimum, price.Maximum);
+            price.Text = ShellLayout.FormatMoneyInput(item.Price);
             stock.Value = Math.Clamp(item.StockQuantity, stock.Minimum, stock.Maximum);
             category.SelectedValue = item.CategoryId;
         };
@@ -82,7 +85,13 @@ public sealed class FormProductManagement : Form
     private async Task Save(bool update)
     {
         if (category.SelectedValue is not int categoryId || (update && selectedId == 0)) { MessageBox.Show("Hãy chọn danh mục và sản phẩm cần sửa."); return; }
-        var product = new ProductDto { Barcode = barcode.Text.Trim(), ProductName = name.Text.Trim(), Price = price.Value, StockQuantity = (int)stock.Value, CategoryId = categoryId };
+        if (!ShellLayout.TryParseMoney(price.Text, out var productPrice) || productPrice <= 0 || productPrice > 1000000000)
+        {
+            MessageBox.Show("Giá bán phải lớn hơn 0 và không quá 1.000.000.000 ₫. Ví dụ: 12.000 hoặc 12.000,50.");
+            price.Focus();
+            return;
+        }
+        var product = new ProductDto { Barcode = barcode.Text.Trim(), ProductName = name.Text.Trim(), Price = productPrice, StockQuantity = (int)stock.Value, CategoryId = categoryId, ExpectedStockQuantity = selectedStock };
         using var response = update ? await ApiClientService.Client.PutAsJsonAsync($"products/{selectedId}", product) : await ApiClientService.Client.PostAsJsonAsync("products", product);
         if (!response.IsSuccessStatusCode) { MessageBox.Show(await response.Content.ReadAsStringAsync(), "Không lưu được sản phẩm"); return; }
         await LoadData();
@@ -106,4 +115,5 @@ public sealed class ProductDto
     public decimal Price { get; set; }
     public int StockQuantity { get; set; }
     public int CategoryId { get; set; }
+    public int? ExpectedStockQuantity { get; set; }
 }

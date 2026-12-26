@@ -2,6 +2,36 @@ namespace MiniSupermarket.WinForms;
 
 internal static class ShellLayout
 {
+    private static readonly System.Globalization.CultureInfo VietnameseCulture = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+    private const string MoneyFormat = "#,##0.## '₫'";
+
+    internal static string FormatMoney(decimal amount) => amount.ToString(MoneyFormat, VietnameseCulture);
+
+    internal static string FormatMoneyInput(decimal amount) => amount.ToString("#,##0.##", VietnameseCulture);
+
+    internal static bool TryParseMoney(string text, out decimal amount)
+    {
+        amount = 0;
+        var value = text.Trim();
+        return System.Text.RegularExpressions.Regex.IsMatch(value, @"^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)(?:,[0-9]{1,2})?$")
+            && decimal.TryParse(value, System.Globalization.NumberStyles.AllowThousands | System.Globalization.NumberStyles.AllowDecimalPoint,
+                VietnameseCulture, out amount);
+    }
+
+    internal static DataGridViewCellStyle MoneyCellStyle() => new()
+    {
+        Format = MoneyFormat,
+        FormatProvider = VietnameseCulture,
+        NullValue = "—",
+        Alignment = DataGridViewContentAlignment.MiddleRight
+    };
+
+    internal static void FormatMoneyColumn(DataGridView grid, string columnName)
+    {
+        if (grid.Columns.Contains(columnName))
+            grid.Columns[columnName].DefaultCellStyle = MoneyCellStyle();
+    }
+
     internal static void StyleGrid(DataGridView grid)
     {
         grid.BackgroundColor = Color.White;
